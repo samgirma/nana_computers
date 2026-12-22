@@ -68,7 +68,7 @@ function buildCaption(listing, context = {}) {
   const { callNumbers = [], telegramHandle = '', channelUsername = '' } = context;
   sections.push(...buildContactSection(callNumbers, telegramHandle, channelUsername));
 
-  sections.push('', 'Listed on _BROS Technology_');
+  sections.push('', 'Listed on _Nano Computech_');
   return sections.join('\n');
 }
 
@@ -135,8 +135,8 @@ const LISTING = {
 
 const CTX_FULL = {
   callNumbers: ['+251972195934', '+251980564814'],
-  telegramHandle: 'brostechnology',
-  channelUsername: 'broslaptop',
+  telegramHandle: 'NahiNano',
+  channelUsername: 'nanocomputech',
 };
 
 const LISTING_BRACKETS = {
@@ -215,7 +215,7 @@ test('price comes before contact', () => {
 test('contact comes before footer', () => {
   const c = buildCaption(LISTING, CTX_FULL);
   const phoneIdx = c.indexOf('📞');
-  const footerIdx = c.indexOf('BROS Technology');
+  const footerIdx = c.indexOf('Nano Computech');
   assert(phoneIdx < footerIdx, `phone=${phoneIdx} footer=${footerIdx}`);
 });
 
@@ -250,8 +250,8 @@ test('contact section has all elements', () => {
   const c = buildCaption(LISTING, CTX_FULL);
   assert(c.includes('📞 Call us: +251972195934'), `Missing phone1`);
   assert(c.includes('📞 Call us: +251980564814'), `Missing phone2`);
-  assert(c.includes('💬 Message us: @brostechnology'), `Missing telegram`);
-  assert(c.includes('📢 Join channel: @broslaptop'), `Missing channel`);
+  assert(c.includes('💬 Message us: @NahiNano'), `Missing telegram`);
+  assert(c.includes('📢 Join channel: @nanocomputech'), `Missing channel`);
 });
 
 test('price formatted with commas', () => {

@@ -4,8 +4,8 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function createAdmin() {
-  const email = 'admin.brostechnology@gmail.com';
-  const password = 'Bros.strong@password123';
+  const email = 'admin@nanocomputech.com';
+  const password = 'Nano.strong@password123';
   const hashedPassword = await bcrypt.hash(password, 12);
 
   const user = await prisma.user.upsert({

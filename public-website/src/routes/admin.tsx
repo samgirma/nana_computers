@@ -1477,7 +1477,7 @@ function ProductsAdminPanel({
                   </div>
                 </div>
 
-                {/* Searchable Category Dropdown (from bros_technology) */}
+                {/* Searchable Category Dropdown */}
                 <div className="relative">
                   <label className="mb-1 block text-xs font-medium text-muted-foreground">
                     Category <span className="text-destructive">*</span>

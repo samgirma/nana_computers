@@ -319,7 +319,7 @@ export async function forgotPassword(req, res, next) {
     });
 
     // Build reset link
-    const resetLink = `https://admin.broslaptop.com/reset-password?email=${encodeURIComponent(user.email)}&token=${resetToken}`;
+    const resetLink = `${process.env.SITE_URL || 'https://nanocomputech.com'}/reset-password?email=${encodeURIComponent(user.email)}&token=${resetToken}`;
 
     // Send email with reset link via Brevo
     const emailResult = await sendPasswordResetEmail(user.email, resetLink);

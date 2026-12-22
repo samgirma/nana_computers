@@ -11,8 +11,8 @@ mkdir -p "$OUT" "$SRC/brands/opt"
 # ── Hero art ─────────────────────────────────────────────────────────────────
 # Desktop sources are landscape 2752x1536, mobile sources portrait 1536x2752.
 for theme in dark light; do
-  desktop="$SRC/bros_desktop_${theme}_HD.jpg"
-  mobile="$SRC/bros_mobile_${theme}_HD.png"
+  desktop="$SRC/nano_desktop_${theme}_HD.jpg"
+  mobile="$SRC/nano_mobile_${theme}_HD.png"
 
   for w in 1280 1920 2560; do
     magick "$desktop" -resize "${w}x" -strip \
