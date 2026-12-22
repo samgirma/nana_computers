@@ -1,0 +1,11 @@
+{
+  "name": "nano-computech-monorepo",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix public-website run build",
+    "start": "npm --prefix backend run start",
+    "dev": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix public-website run dev",
+    "test": "npm --prefix backend test"
+  }
+}

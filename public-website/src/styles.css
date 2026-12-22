@@ -1,0 +1,446 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-cyan-accent: var(--cyan-accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+/*
+ * Palette is derived from admin-app/src/config/theme.js so the storefront and
+ * the admin app read as one product. Primary #1878B4, slate neutrals, and the
+ * same semantic success/danger/warning triplet.
+ */
+
+/* ─── Dark mode (default) ─── */
+:root {
+  --radius: 1rem;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Viewport height fallbacks: svh/dvh not supported on older Android WebViews.
+     Use 100vh as fallback, then override with svh where supported. */
+  --vh: 100vh;
+  --svh: 100vh;
+  --dvh: 100vh;
+
+  --background: oklch(0.158 0.007 258);      /* #0B0D10 */
+  --foreground: oklch(0.96 0.005 258);       /* #F0F2F5 */
+  --card: oklch(0.208 0.009 256);            /* #15181C */
+  --card-foreground: oklch(0.96 0.005 258);
+  --popover: oklch(0.208 0.009 256);
+  --popover-foreground: oklch(0.96 0.005 258);
+
+  /* Lifted a touch off the admin blue so filled buttons hold up on near-black. */
+  --primary: oklch(0.585 0.135 243);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.242 0.011 254);       /* #1C2025 */
+  --secondary-foreground: oklch(0.96 0.005 258);
+  --muted: oklch(0.242 0.011 254);
+  --muted-foreground: oklch(0.64 0.018 256); /* ≥ 6:1 on --background */
+  --accent: oklch(0.283 0.013 253);          /* #252A30 */
+  --accent-foreground: oklch(0.96 0.005 258);
+  --destructive: oklch(0.637 0.208 25);      /* #EF4444 */
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.723 0.192 150);         /* #22C55E */
+  --warning: oklch(0.769 0.165 70);          /* #F59E0B */
+  --border: oklch(0.283 0.013 253);
+  --input: oklch(0.242 0.011 254);
+  --ring: oklch(0.658 0.169 249);
+
+  /* Brand accent — used for icons, highlights and small accent text. Brighter
+     than --primary because it sits on the dark surface as text, not as a fill. */
+  --brand: oklch(0.745 0.135 236);
+  --brand-strong: oklch(0.83 0.11 230);
+  --brand-soft: oklch(0.273 0.049 241);      /* #0D2A3D — admin primaryTint (dark) */
+  --cyan-accent: oklch(0.73 0.132 225);      /* #22B8E6 */
+
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.42 0.13 245 / 0.45), transparent 62%),
+                   radial-gradient(ellipse at bottom right, oklch(0.73 0.132 225 / 0.16), transparent 55%);
+  --gradient-brand: linear-gradient(135deg, oklch(0.73 0.132 225), oklch(0.55 0.14 250));
+  --shadow-elegant: 0 24px 64px -20px oklch(0 0 0 / 0.55);
+  --shadow-glow: 0 0 48px oklch(0.62 0.15 243 / 0.28);
+}
+
+/* ─── Light mode ─── */
+html.light {
+  --background: oklch(0.981 0.003 248);      /* #F7F9FB */
+  --foreground: oklch(0.207 0.010 248);      /* #14181C */
+  --card: oklch(1 0 0);                      /* #FFFFFF */
+  --card-foreground: oklch(0.207 0.010 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.207 0.010 248);
+
+  --primary: oklch(0.550 0.125 243);         /* #1878B4 — exact admin primary */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.960 0.005 248);       /* #EFF2F5 */
+  --secondary-foreground: oklch(0.373 0.031 260);
+  --muted: oklch(0.960 0.005 248);
+  --muted-foreground: oklch(0.551 0.023 264); /* #6B7280 */
+  --accent: oklch(0.962 0.014 238);          /* #EAF4FB — admin primaryTint */
+  --accent-foreground: oklch(0.207 0.010 248);
+  --destructive: oklch(0.577 0.215 26);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.63 0.18 150);
+  --warning: oklch(0.70 0.16 62);
+  --border: oklch(0.941 0.009 248);          /* #E7ECF1 */
+  --input: oklch(1 0 0);
+  --ring: oklch(0.550 0.125 243);
+
+  --brand: oklch(0.505 0.125 243);           /* ≥ 5.5:1 on white for accent text */
+  --brand-strong: oklch(0.462 0.102 242);    /* #125E8C — admin primaryDark */
+  --brand-soft: oklch(0.962 0.014 238);      /* #EAF4FB */
+  --cyan-accent: oklch(0.62 0.125 227);
+
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.93 0.04 240 / 0.9), transparent 62%),
+                   radial-gradient(ellipse at bottom right, oklch(0.55 0.125 243 / 0.10), transparent 55%);
+  --gradient-brand: linear-gradient(135deg, oklch(0.62 0.125 227), oklch(0.48 0.13 248));
+  --shadow-elegant: 0 24px 64px -20px oklch(0.45 0.06 245 / 0.16);
+  --shadow-glow: 0 0 48px oklch(0.550 0.125 243 / 0.18);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchor targets clear of the fixed header. */
+    scroll-padding-top: 6rem;
+    /* Prevent horizontal scroll without breaking position:sticky. */
+    overflow-x: clip;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Prevent Android browsers from auto-zooming on input focus or text scaling. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Safety: prevent horizontal overflow without breaking sticky. */
+    overflow-x: clip;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+  }
+  /* Visible keyboard focus everywhere — the site is otherwise focus-invisible. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Ge'ez script typography optimization */
+html[lang="am"] body,
+html[lang="am"] .font-display {
+  font-family: "Noto Sans Ethiopic", "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+html[lang="om"] body {
+  line-height: 1.7;
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-brand { background-image: var(--gradient-brand); }
+  .text-gradient-brand {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+
+  .glass {
+    background: oklch(0.185 0.009 256 / 0.72);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid oklch(1 0 0 / 0.06);
+  }
+  html.light .glass {
+    background: oklch(1 0 0 / 0.75);
+    border: 1px solid oklch(0.55 0.125 243 / 0.10);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ── Frosted glass card ── */
+  .frosted {
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+  html.light .frosted {
+    background: oklch(1 0 0 / 0.55);
+    border: 1px solid oklch(0.55 0.125 243 / 0.10);
+  }
+
+  /* ── Scroll-driven section reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Category / product card hover lift ── */
+  .card-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    border-color: oklch(0.62 0.14 243 / 0.55);
+    box-shadow: 0 16px 36px -12px oklch(0.45 0.12 243 / 0.45);
+  }
+  html.light .card-lift:hover {
+    box-shadow: 0 16px 36px -12px oklch(0.55 0.125 243 / 0.28);
+  }
+
+  /* ── Marquee ──
+     CSS-driven so it runs on the compositor instead of a permanent
+     framer-motion rAF loop on the main thread. */
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+    will-change: transform;
+  }
+  .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      110deg,
+      var(--muted) 0%,
+      var(--muted) 40%,
+      var(--accent) 50%,
+      var(--muted) 60%,
+      var(--muted) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ─── Priority Product Glowing Ambient Dimlight & Decorated Animation ─── */
+  .priority-gold-glow {
+    position: relative;
+    border-color: rgba(234, 179, 8, 0.45) !important;
+    box-shadow: 0 0 30px -4px rgba(234, 179, 8, 0.22), 0 12px 36px -10px rgba(0, 0, 0, 0.6) !important;
+  }
+  .priority-gold-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.8), rgba(249, 115, 22, 0.4), rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.7));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .priority-cyan-glow {
+    position: relative;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    box-shadow: 0 0 30px -4px rgba(56, 189, 248, 0.22), 0 12px 36px -10px rgba(0, 0, 0, 0.6) !important;
+  }
+  .priority-cyan-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(147, 51, 234, 0.4), rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.7));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .priority-hot-glow {
+    position: relative;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    box-shadow: 0 0 30px -4px rgba(239, 68, 68, 0.22), 0 12px 36px -10px rgba(0, 0, 0, 0.6) !important;
+  }
+  .priority-hot-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(249, 115, 22, 0.5), rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.7));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Shimmering Badge Animation */
+  .badge-shimmer {
+    background-size: 200% auto;
+    animation: badge-shine 3s linear infinite;
+  }
+  @keyframes badge-shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+
+  /* Dimlight Sweep Across Card */
+  .card-light-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-light-sweep::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.08) 55%,
+      transparent 60%
+    );
+    transform: rotate(30deg);
+    animation: sweep-light 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 5;
+  }
+  @keyframes sweep-light {
+    0%, 70% {
+      transform: translateY(-100%) rotate(30deg);
+    }
+    100% {
+      transform: translateY(100%) rotate(30deg);
+    }
+  }
+
+  /* Defer layout/paint for long off-screen sections. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal {
+      opacity: 1;
+      transform: none !important;
+      transition: none;
+    }
+    .marquee-track { animation: none; }
+    .skeleton-shimmer { animation: none; }
+    .card-lift:hover { transform: none; }
+  }
+
+  /* ── Safe-area padding helpers for iPhone notch/home indicator ── */
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pl-safe { padding-left: env(safe-area-inset-left, 0px); }
+  .pr-safe { padding-right: env(safe-area-inset-right, 0px); }
+  .mb-safe { margin-bottom: env(safe-area-inset-bottom, 0px); }
+
+  /* ── Text safety: prevent long words/URLs from overflowing containers ── */
+  .text-safe { overflow-wrap: break-word; word-break: break-word; hyphens: auto; }
+
+  /* ── Fluid typography: clamp(min, preferred, max) ──
+     Prevents oversized headings on 320-375px screens while scaling to desktop.
+     These are utility helpers — apply via className on headings. */
+  .text-fluid-xl {
+    font-size: clamp(1.5rem, 0.25rem + 2.5vw, 3rem);
+  }
+  .text-fluid-2xl {
+    font-size: clamp(1.75rem, 0.3rem + 3vw, 3.75rem);
+  }
+  .text-fluid-3xl {
+    font-size: clamp(1.75rem, 0.5rem + 3.5vw, 4.5rem);
+  }
+  .text-fluid-4xl {
+    font-size: clamp(2rem, 0.5rem + 4vw, 5.625rem);
+  }
+}
+
+/* Amharic locale: apply Noto Sans Ethiopic to all text */
+html[lang="am"] {
+  font-family: "Noto Sans Ethiopic", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Native Mini App touch & scroll feel */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+a, button, input, select, textarea {
+  touch-action: manipulation;
+}
