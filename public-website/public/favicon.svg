@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="nano-grad" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22B8E6" />
+      <stop offset="100%" stop-color="#1878B4" />
+    </linearGradient>
+    <linearGradient id="nano-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12161D" />
+      <stop offset="100%" stop-color="#090B0F" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#nano-bg)" />
+  <rect x="20" y="20" width="472" height="472" rx="98" stroke="url(#nano-grad)" stroke-width="10" stroke-opacity="0.35" />
+  <!-- Geometric 'N' monogram -->
+  <path
+    d="M148 376V136H200L312 288V136H364V376H312L200 224V376H148Z"
+    fill="url(#nano-grad)"
+  />
+  <!-- Circuit accent node -->
+  <circle cx="364" cy="136" r="18" fill="#22B8E6" />
+</svg>
