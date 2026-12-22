@@ -26,12 +26,12 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   siteName: "Nano Computech",
-  whatsappNumber: "",
-  callNumber1: "",
-  callNumber2: "",
-  telegramHandle: env.TELEGRAM_BOT_USERNAME || "NanocomputechBot",
-  adminTelegramUsername: "Code_Architect01",
-  adminUsername: "Code_Architect01",
+  whatsappNumber: "+251993818213",
+  callNumber1: "0993818213",
+  callNumber2: "0915528972",
+  telegramHandle: "NahiNano",
+  adminTelegramUsername: "NahiNano",
+  adminUsername: "NahiNano",
   inquiryTemplate:
     "Hi! I am interested in {title} listed at {price} {currency}. Is it still available?",
   currency: "ETB",
@@ -41,10 +41,10 @@ export const DEFAULT_SETTINGS: Settings = {
   instagramUrl: "",
   tiktokUrl: "",
   youtubeUrl: "",
-  location: "",
-  businessHours: "",
-  shopGoogleMapUrl: "",
-  shopMapAddress: "",
+  location: "KKare Building | Mexico | ኬኬር ህንፃ | ሜክሲኮ",
+  businessHours: "Mon – Sat, 9:00 AM – 7:00 PM",
+  shopGoogleMapUrl: "https://maps.app.goo.gl/SzW1JdVqBqnQw8Ea7",
+  shopMapAddress: "KKare Building | Mexico | ኬኬር ህንፃ | ሜክሲኮ",
 };
 
 async function fetchSettings(): Promise<Settings> {

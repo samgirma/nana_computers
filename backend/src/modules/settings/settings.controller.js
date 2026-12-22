@@ -1,14 +1,14 @@
 import prisma from '../../config/prisma.js';
 
 function getDefaultSettings() {
-  const adminUsername = (process.env.ADMIN_TELEGRAM_USERNAME || 'Code_Architect01').replace(/^@/, '');
+  const adminUsername = (process.env.ADMIN_TELEGRAM_USERNAME || 'NahiNano').replace(/^@/, '');
   const botUsername = (process.env.TELEGRAM_BOT_USERNAME || 'NanocomputechBot').replace(/^@/, '');
   return {
     siteName: 'Nano Computech',
-    whatsappNumber: '',
-    callNumber1: '',
-    callNumber2: '',
-    telegramHandle: botUsername,
+    whatsappNumber: '+251993818213',
+    callNumber1: '0993818213',
+    callNumber2: '0915528972',
+    telegramHandle: 'NahiNano',
     adminTelegramUsername: adminUsername,
     adminUsername,
     inquiryTemplate:
@@ -20,10 +20,10 @@ function getDefaultSettings() {
     instagramUrl: '',
     tiktokUrl: '',
     youtubeUrl: '',
-    location: '',
-    businessHours: '',
-    shopGoogleMapUrl: '',
-    shopMapAddress: '',
+    location: 'KKare Building | Mexico | ኬኬር ህንፃ | ሜክሲኮ',
+    businessHours: 'Mon – Sat, 9:00 AM – 7:00 PM',
+    shopGoogleMapUrl: 'https://maps.app.goo.gl/SzW1JdVqBqnQw8Ea7',
+    shopMapAddress: 'KKare Building | Mexico | ኬኬር ህንፃ | ሜክሲኮ',
   };
 }
 
