@@ -52,11 +52,15 @@ const devOrigins = [
 
 const allowedOrigins = [...new Set([...allowedOriginsEnv, ...devOrigins])];
 
-// CORS for local dev (single-origin production serves frontend + API together)
+// CORS for independent frontend & backend deployments (Vercel, Telegram Web, local dev)
 app.use((req, res, next) => {
   const origin = req.headers.origin;
+  const isVercelPreview =
+    typeof origin === 'string' && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin);
   const allowed =
     allowedOrigins.includes(origin) ||
+    isVercelPreview ||
+    origin === 'https://web.telegram.org' ||
     /^http:\/\/192\.168\.\d+\.\d+:\d+$/.test(origin) ||
     /^http:\/\/10\.\d+\.\d+\.\d+:\d+$/.test(origin) ||
     (!origin && process.env.NODE_ENV !== 'production');
@@ -128,7 +132,7 @@ const distPath = process.env.FRONTEND_DIST_PATH
   ? path.resolve(process.env.FRONTEND_DIST_PATH)
   : path.resolve(__dirname, '../../public-website/dist');
 
-if (process.env.NODE_ENV === 'production' || fs.existsSync(path.join(distPath, 'index.html'))) {
+if (fs.existsSync(path.join(distPath, 'index.html'))) {
   app.use(express.static(distPath, { index: false }));
   app.get(/^(?!\/api|\/uploads|\/health).*/, (_req, res, next) => {
     const indexFile = path.join(distPath, 'index.html');
