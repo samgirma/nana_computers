@@ -853,6 +853,11 @@ function ProductsAdminPanel({
     onSuccess: invalidateAll,
   });
 
+  const hardDeleteMutation = useMutation({
+    mutationFn: (id: string) => apiFetch(`/api/products/${id}?hard=true`, { method: "DELETE" }),
+    onSuccess: invalidateAll,
+  });
+
   const totalImagesCount = existingImages.length + newFiles.length;
 
   const handleFilesSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -1251,6 +1256,26 @@ function ProductsAdminPanel({
                       </>
                     )}
                   </button>
+
+                  {!p.isActive && (
+                    <button
+                      type="button"
+                      aria-label="Permanently delete product"
+                      disabled={hardDeleteMutation.isPending}
+                      onClick={() => {
+                        if (
+                          window.confirm(
+                            `Permanently delete "${p.title}" from the database? This cannot be undone.`,
+                          )
+                        ) {
+                          hardDeleteMutation.mutate(p.id);
+                        }
+                      }}
+                      className="grid h-8 w-8 place-content-center rounded-full border border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive hover:text-white active:scale-95 transition-colors"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
 
                   <button
                     type="button"

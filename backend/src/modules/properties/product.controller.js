@@ -1,4 +1,5 @@
 import prisma from '../../config/prisma.js';
+import { cleanupImages } from '../../utils/imageProcessor.js';
 
 function mapListingToProduct(listing) {
   const attrs = listing.attributes && typeof listing.attributes === 'object' ? listing.attributes : {};
@@ -375,6 +376,9 @@ export async function deleteProduct(req, res, next) {
 
     if (req.query.hard === 'true') {
       await prisma.listing.delete({ where: { id: req.params.id } });
+      if (Array.isArray(existing.images) && existing.images.length > 0) {
+        cleanupImages(existing.images).catch(() => {});
+      }
       return res.json({ success: true, message: 'Product permanently deleted' });
     }
 
