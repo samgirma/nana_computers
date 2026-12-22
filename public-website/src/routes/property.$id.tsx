@@ -154,9 +154,9 @@ function Detail() {
 
   if (isLoading && !p) {
     return (
-      <div className="min-h-screen bg-background pt-24">
+      <div className="min-h-screen bg-background">
         <Nav />
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-6 pt-6 md:pt-28">
           <div className="h-[60vh] animate-pulse rounded-3xl bg-muted" />
           <div className="mt-8 h-12 w-2/3 animate-pulse rounded bg-muted" />
         </div>
@@ -165,9 +165,9 @@ function Detail() {
   }
   if (isError || !p) {
     return (
-      <div className="min-h-screen bg-background pt-24">
+      <div className="min-h-screen bg-background">
         <Nav />
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-6 pt-6 md:pt-28">
           <ErrorState message={t("error.notFound")} onRetry={() => refetch()} />
         </div>
       </div>

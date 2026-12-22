@@ -1,8 +1,99 @@
 import { Router } from 'express';
 import prisma from '../../config/prisma.js';
 import { requireAdmin } from '../../middleware/telegramAuth.js';
+import { ensureShoppersTable } from './shopperTracker.js';
 
 const router = Router();
+
+async function getDmAndShopperMetrics() {
+  let totalDms = 0;
+  let totalDmThreads = 0;
+  let unreadDms = 0;
+  let totalShoppers = 0;
+  let totalBotVisits = 0;
+  let recentShoppers = [];
+
+  try {
+    await ensureShoppersTable();
+  } catch {
+    // ignore
+  }
+
+  let hasDmTable = false;
+  try {
+    const reg = await prisma.$queryRawUnsafe(`SELECT to_regclass('public.dm_messages')::text AS tbl`);
+    hasDmTable = Boolean(reg?.[0]?.tbl);
+  } catch {
+    hasDmTable = false;
+  }
+
+  if (hasDmTable) {
+    try {
+      const dmStats = await prisma.$queryRawUnsafe(`
+        SELECT
+          COUNT(*) FILTER (WHERE sender_role = 'SHOPPER')::int AS "totalDms",
+          COUNT(DISTINCT shopper_id)::int AS "totalDmThreads",
+          COUNT(*) FILTER (WHERE is_read_by_admin = FALSE)::int AS "unreadDms"
+        FROM dm_messages
+      `);
+      totalDms = dmStats[0]?.totalDms || 0;
+      totalDmThreads = dmStats[0]?.totalDmThreads || 0;
+      unreadDms = dmStats[0]?.unreadDms || 0;
+    } catch {
+      // ignore
+    }
+  }
+
+  try {
+    const shopperStats = hasDmTable
+      ? await prisma.$queryRawUnsafe(`
+          SELECT
+            (
+              SELECT COUNT(*)::int FROM (
+                SELECT telegram_id AS sid FROM bot_shoppers WHERE is_admin = FALSE
+                UNION
+                SELECT DISTINCT shopper_id AS sid FROM dm_messages
+              ) u
+            ) AS "totalShoppers",
+            (SELECT COALESCE(SUM(visits_count), 0)::int FROM bot_shoppers WHERE is_admin = FALSE) AS "totalBotVisits"
+        `)
+      : await prisma.$queryRawUnsafe(`
+          SELECT
+            COUNT(*)::int AS "totalShoppers",
+            COALESCE(SUM(visits_count), 0)::int AS "totalBotVisits"
+          FROM bot_shoppers
+          WHERE is_admin = FALSE
+        `);
+
+    totalShoppers = shopperStats[0]?.totalShoppers || 0;
+    totalBotVisits = shopperStats[0]?.totalBotVisits || 0;
+
+    recentShoppers = await prisma.$queryRawUnsafe(`
+      SELECT
+        telegram_id AS "telegramId",
+        first_name AS "firstName",
+        last_name AS "lastName",
+        username,
+        visits_count AS "visitsCount",
+        last_seen_at AS "lastSeenAt"
+      FROM bot_shoppers
+      WHERE is_admin = FALSE
+      ORDER BY last_seen_at DESC
+      LIMIT 8
+    `);
+  } catch {
+    // ignore
+  }
+
+  return {
+    totalDms,
+    totalDmThreads,
+    unreadDms,
+    totalShoppers,
+    totalBotVisits,
+    recentShoppers,
+  };
+}
 
 router.get('/system-stats', requireAdmin, async (_req, res, next) => {
   try {
@@ -16,6 +107,7 @@ router.get('/system-stats', requireAdmin, async (_req, res, next) => {
       categoriesWithListings,
       topProducts,
       recentProducts,
+      dmAndShopper,
     ] = await Promise.all([
       prisma.listing.count(),
       prisma.listing.count({ where: { status: { not: 'ARCHIVED' } } }),
@@ -68,6 +160,7 @@ router.get('/system-stats', requireAdmin, async (_req, res, next) => {
           updatedAt: true,
         },
       }),
+      getDmAndShopperMetrics(),
     ]);
 
     const inStockProducts = Math.max(0, activeProducts - outOfStockProducts);
@@ -101,8 +194,14 @@ router.get('/system-stats', requireAdmin, async (_req, res, next) => {
         },
         engagement: {
           totalViews: aggregates._sum.viewsCount || 0,
-          totalInquiries: aggregates._sum.inquiryClicks || 0,
+          totalInquiries: (aggregates._sum.inquiryClicks || 0) + dmAndShopper.totalDms,
+          totalDms: dmAndShopper.totalDms,
+          totalDmThreads: dmAndShopper.totalDmThreads,
+          unreadDms: dmAndShopper.unreadDms,
+          totalShoppers: dmAndShopper.totalShoppers,
+          totalBotVisits: dmAndShopper.totalBotVisits,
         },
+        recentShoppers: dmAndShopper.recentShoppers,
         stockDistribution,
         categoryBreakdown,
         topProducts: topProducts.map((p) => ({

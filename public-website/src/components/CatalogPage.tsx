@@ -270,10 +270,10 @@ export function CatalogPage() {
   }, [data, page]);
 
   return (
-    <div className="min-h-screen bg-background pb-32 pt-24 md:pt-32">
+    <div className="min-h-screen bg-background pb-32">
       <CollectionPageJsonLd />
       <Nav />
-      <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-5 md:px-6 md:pt-28">
         <Breadcrumbs
           items={
             category === "All"

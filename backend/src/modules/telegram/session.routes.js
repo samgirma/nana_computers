@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { recordBotShopper } from './shopperTracker.js';
 
 const router = Router();
 
@@ -26,11 +27,17 @@ function buildSessionPayload(req) {
   };
 }
 
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
+  if (req.tgUser) {
+    await recordBotShopper(req.tgUser, req.isAdmin);
+  }
   res.json(buildSessionPayload(req));
 });
 
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
+  if (req.tgUser) {
+    await recordBotShopper(req.tgUser, req.isAdmin);
+  }
   res.json(buildSessionPayload(req));
 });
 

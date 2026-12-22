@@ -95,7 +95,20 @@ interface StockStats {
   engagement: {
     totalViews: number;
     totalInquiries: number;
+    totalDms?: number;
+    totalDmThreads?: number;
+    unreadDms?: number;
+    totalShoppers?: number;
+    totalBotVisits?: number;
   };
+  recentShoppers?: Array<{
+    telegramId: string;
+    firstName: string;
+    lastName: string;
+    username: string;
+    visitsCount: number;
+    lastSeenAt: string;
+  }>;
   stockDistribution: Array<{
     name: string;
     value: number;
@@ -549,14 +562,14 @@ function StockMonitorPanel() {
 
             <div className="min-w-0 rounded-2xl border border-border bg-card p-4">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span className="truncate">Shopper Views</span>
+                <span className="truncate">Shoppers</span>
                 <Eye className="h-4 w-4 shrink-0 text-cyan-400" />
               </div>
               <p className="mt-2 truncate font-display text-xl font-semibold">
-                {data.engagement.totalViews.toLocaleString()}
+                {(data.engagement.totalShoppers ?? 0).toLocaleString()}
               </p>
               <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                Total product views
+                {(data.engagement.totalBotVisits ?? 0).toLocaleString()} opens · {data.engagement.totalViews.toLocaleString()} views
               </p>
             </div>
 
@@ -566,10 +579,10 @@ function StockMonitorPanel() {
                 <MessageSquare className="h-4 w-4 shrink-0 text-amber-400" />
               </div>
               <p className="mt-2 truncate font-display text-xl font-semibold">
-                {data.engagement.totalInquiries.toLocaleString()}
+                {(data.engagement.totalDms ?? data.engagement.totalInquiries).toLocaleString()}
               </p>
               <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                User inquiry clicks
+                {data.engagement.totalDmThreads ?? 0} chats · {data.engagement.unreadDms ?? 0} unread
               </p>
             </div>
           </div>
@@ -695,6 +708,38 @@ function StockMonitorPanel() {
 
       {section === "activity" && (
         <div className="space-y-4">
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <h2 className="mb-3 font-display text-sm font-semibold">Recent Bot Shoppers</h2>
+            {!data.recentShoppers || data.recentShoppers.length === 0 ? (
+              <p className="text-xs text-muted-foreground">No shoppers recorded yet.</p>
+            ) : (
+              <div className="space-y-2.5">
+                {data.recentShoppers.map((u) => {
+                  const fullName = [u.firstName, u.lastName].filter(Boolean).join(" ") || "Telegram User";
+                  return (
+                    <div
+                      key={u.telegramId}
+                      className="flex items-center justify-between gap-3 border-b border-border/50 pb-2 last:border-0 last:pb-0 text-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium">{fullName}</p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {u.username ? `@${u.username}` : `ID ${u.telegramId}`}
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="font-semibold text-cyan-400">{u.visitsCount} opens</p>
+                        <p className="text-[10px] text-muted-foreground">
+                          {new Date(u.lastSeenAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <div className="rounded-2xl border border-border bg-card p-4">
             <h2 className="mb-3 font-display text-sm font-semibold">Top Engaged Products</h2>
             {data.topProducts.length === 0 ? (
