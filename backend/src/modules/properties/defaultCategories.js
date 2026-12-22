@@ -76,4 +76,61 @@ export const DEFAULT_CATEGORIES = [
       { field: 'hasWarranty', type: 'boolean' },
     ],
   },
+  {
+    name: 'DESKTOPS',
+    displayName: 'Desktops & Mini PCs',
+    icon: 'laptop',
+    schemaRules: [
+      { field: 'brand', type: 'string', required: true },
+      { field: 'model', type: 'string', required: true },
+      { field: 'processor', type: 'string', required: true },
+      { field: 'ram', type: 'select', options: ['4GB', '8GB', '16GB', '32GB', '64GB'] },
+      { field: 'storage', type: 'select', options: ['256GB SSD', '512GB SSD', '1TB SSD', '1TB HDD', '2TB HDD'] },
+      { field: 'gpu', type: 'string' },
+      { field: 'hasWarranty', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'MONITORS',
+    displayName: 'Monitors & Displays',
+    icon: 'tablet',
+    schemaRules: [
+      { field: 'brand', type: 'string', required: true },
+      { field: 'screenSize', type: 'select', options: ['19"', '22"', '24"', '27"', '32"', '34"'] },
+      { field: 'resolution', type: 'select', options: ['Full HD (1080p)', '2K QHD (1440p)', '4K UHD'] },
+      { field: 'hasWarranty', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'STORAGE_RAM',
+    displayName: 'Storage & RAM',
+    icon: 'tag',
+    schemaRules: [
+      { field: 'brand', type: 'string', required: true },
+      { field: 'storage', type: 'select', options: ['128GB', '256GB', '512GB', '1TB', '2TB', '4TB', '8GB', '16GB', '32GB'] },
+      { field: 'interface', type: 'select', options: ['NVMe M.2', 'SATA 2.5"', 'USB-C / USB 3.2', 'DDR4', 'DDR3L', 'DDR5'] },
+      { field: 'hasWarranty', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'GRAPHICS_CARDS',
+    displayName: 'Graphics Cards',
+    icon: 'tag',
+    schemaRules: [
+      { field: 'brand', type: 'string', required: true },
+      { field: 'model', type: 'string', required: true },
+      { field: 'vram', type: 'select', options: ['4GB', '6GB', '8GB', '12GB', '16GB', '24GB'] },
+      { field: 'hasWarranty', type: 'boolean' },
+    ],
+  },
+  {
+    name: 'ACCESSORIES',
+    displayName: 'Computer Accessories',
+    icon: 'tag',
+    schemaRules: [
+      { field: 'brand', type: 'string' },
+      { field: 'connectivity', type: 'string' },
+      { field: 'hasWarranty', type: 'boolean' },
+    ],
+  },
 ];

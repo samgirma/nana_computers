@@ -280,7 +280,28 @@ export const PRODUCT_OPTIONS: Record<string, Record<string, any>> = {
     ],
     connectivity: ['Wi-Fi Only', 'Wi-Fi + Cellular', 'Bluetooth Only'],
     storage: ['32GB', '64GB', '128GB', '256GB', '32GB eMMC'],
-
+  },
+  DESKTOPS: {
+    brand: ['Dell', 'HP', 'Lenovo', 'Apple', 'Custom Build'],
+    ram: ['4GB', '8GB', '16GB', '32GB', '64GB'],
+    storage: ['256GB SSD', '512GB SSD', '1TB SSD', '1TB HDD', '2TB HDD'],
+  },
+  MONITORS: {
+    brand: ['Dell', 'HP', 'LG', 'Samsung', 'Asus', 'Acer'],
+    screenSize: ['19"', '22"', '24"', '27"', '32"', '34"'],
+    resolution: ['Full HD (1080p)', '2K QHD (1440p)', '4K UHD'],
+  },
+  STORAGE_RAM: {
+    brand: ['WD', 'Samsung', 'SanDisk', 'Lexar', 'Transcend', 'Seagate', 'Crucial', 'Glowy', 'Ninix', 'Acer'],
+    storage: ['128GB', '256GB', '512GB', '1TB', '2TB', '4TB', '8GB', '16GB', '32GB'],
+    interface: ['NVMe M.2', 'SATA 2.5"', 'USB-C / USB 3.2', 'DDR4', 'DDR3L', 'DDR5'],
+  },
+  GRAPHICS_CARDS: {
+    brand: ['Nvidia', 'AMD', 'Galax', 'Asus', 'MSI', 'Gigabyte'],
+    vram: ['4GB', '6GB', '8GB', '12GB', '16GB', '24GB'],
+  },
+  ACCESSORIES: {
+    brand: ['Nitu', 'Anker', 'UGREEN', 'Baseus', 'Logitech', 'Apple', 'Generic'],
   },
 };
 
@@ -303,4 +324,7 @@ export const FIELD_LABELS: Record<string, string> = {
   year: 'Year',
   storageType: 'Storage Type',
   generation: 'Generation',
+  resolution: 'Resolution',
+  interface: 'Interface',
+  vram: 'VRAM',
 };

@@ -3,7 +3,7 @@ import prisma from '../../config/prisma.js';
 function mapListingToProperty(listing) {
   const attrs = listing.attributes || {};
   const images = (listing.images || []).map((p) => {
-    if (p.startsWith('http')) return p;
+    if (p.startsWith('http') || p.startsWith('/')) return p;
     return `${process.env.API_BASE_URL || 'http://localhost:5000'}/${p}`;
   });
 
