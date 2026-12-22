@@ -1,6 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { LayoutGrid, Bell, Phone, MapPin, ShieldCheck, ShoppingCart } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { UserAvatar } from "@/components/UserAvatar";
 import { useLocale } from "@/providers/locale";
 import { isTelegramMiniApp } from "@/lib/telegram";
@@ -41,7 +40,6 @@ export function Nav() {
           Nano<span className="text-gradient-brand"> Computech</span>
         </Link>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           {isAdmin && (
             <Link
               to="/admin"
@@ -123,7 +121,6 @@ export function Nav() {
               )}
             </nav>
             <div className="flex items-center gap-3">
-              <ThemeToggle />
               <UserAvatar size="sm" />
             </div>
           </div>
